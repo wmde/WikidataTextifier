@@ -5,6 +5,7 @@ import time
 import traceback
 
 import requests
+from contextlib import asynccontextmanager
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -35,10 +36,14 @@ LABEL_CLEANUP_INTERVAL_SECONDS = int(os.environ.get("LABEL_CLEANUP_INTERVAL_SECO
 _last_label_cleanup = 0.0
 
 
-@app.on_event("startup")
-async def startup():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup logic
     """Initialize database resources required by the API."""
     WikibaseLabel.initialize_database()
+    yield
+
+app = FastAPI(lifespan=lifespan)
 
 
 @app.get(
