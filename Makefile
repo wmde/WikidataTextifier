@@ -51,4 +51,5 @@ test-integration: ## Integrations tests (needs the whole stack to be running)
 	$(COMPOSE) exec wdtextifier sh -c "$(INTEGRATION_TEST_CMD)"
 
 lint: ## Ruff lint inside the container
+	@echo "Running the linter..."
 	$(COMPOSE) run --rm --no-deps wdtextifier sh -c "$(LINT_CMD)"
