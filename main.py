@@ -43,6 +43,7 @@ async def lifespan(app: FastAPI):
     WikibaseLabel.initialize_database()
     yield
 
+
 app = FastAPI(lifespan=lifespan)
 
 
