@@ -5,9 +5,9 @@ UNIT_TEST_CMD := uv run pytest -q tests/unit
 INTEGRATION_TEST_CMD := uv run pytest -q tests/integration
 LINT_CMD := uv run ruff check .
 
-.PHONY: help all build up logs down re wipe test test-unit test-integration lint re
+.PHONY: help all build up logs down re wipe test test-unit test-integration lint
 
-help: ## Show available targets
+help: ## Show help options
 	@echo "Available commands:"
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
@@ -17,7 +17,7 @@ build: ## Build the stack
 	@echo "Building the stack"
 	$(COMPOSE) build
 
-up: ## Build and start the stack
+up: ## Build and start the stack in detached mode
 	@echo "Building and starting all containers"
 	$(COMPOSE) up -d --build
 
@@ -42,7 +42,7 @@ re: down wipe up ## Full reset: stop, wipe state, rebuild and start
 test: test-unit test-integration ## Run unit tests, then integration tests
 	@echo "Running unit tests, then integration tests"
 
-test-unit: ## Unit tests (no running stack needed)
+test-unit: ## Unit tests (no running containers needed)
 	@echo "Running unit tests..."
 	$(COMPOSE) run --rm --no-deps wdtextifier sh -c "$(UNIT_TEST_CMD)"
 
