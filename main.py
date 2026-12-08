@@ -3,9 +3,9 @@
 import os
 import time
 import traceback
+from contextlib import asynccontextmanager
 
 import requests
-from contextlib import asynccontextmanager
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -42,6 +42,7 @@ async def lifespan(app: FastAPI):
     """Initialize database resources required by the API."""
     WikibaseLabel.initialize_database()
     yield
+
 
 app = FastAPI(lifespan=lifespan)
 
