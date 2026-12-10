@@ -3,6 +3,7 @@
 import os
 import time
 import traceback
+from contextlib import asynccontextmanager
 
 import requests
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
@@ -12,6 +13,15 @@ from src import utils
 from src.Normalizer import JSONNormalizer
 from src.WikibaseLabel import LazyLabelFactory, WikibaseLabel
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup logic
+    """Initialize database resources required by the API."""
+    WikibaseLabel.initialize_database()
+    yield
+
+
 # Start Fastapi app
 app = FastAPI(
     title="Wikibase Textifier",
@@ -20,6 +30,7 @@ app = FastAPI(
     docs_url="/docs",  # Change the Swagger UI path if needed
     redoc_url="/redoc",  # Change the ReDoc path if needed
     swagger_ui_parameters={"persistAuthorization": True},
+    lifespan=lifespan,
 )
 
 # Enable all Cors
@@ -33,12 +44,6 @@ app.add_middleware(
 
 LABEL_CLEANUP_INTERVAL_SECONDS = int(os.environ.get("LABEL_CLEANUP_INTERVAL_SECONDS", 3600))
 _last_label_cleanup = 0.0
-
-
-@app.on_event("startup")
-async def startup():
-    """Initialize database resources required by the API."""
-    WikibaseLabel.initialize_database()
 
 
 @app.get(
