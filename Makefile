@@ -7,7 +7,7 @@ LINT_CMD := uv run ruff check .
 
 .PHONY: help all build up logs down re wipe test test-unit test-integration lint
 
-help: ## Show available commands
+help: ## Show help options
 	@echo "Available commands:"
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
