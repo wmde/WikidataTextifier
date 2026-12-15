@@ -21,6 +21,7 @@ LABEL_TTL_DAYS = int(os.environ.get("LABEL_TTL_DAYS", "90"))
 LABEL_MAX_ROWS = int(os.environ.get("LABEL_MAX_ROWS", "10000000"))
 REQUEST_TIMEOUT_SECONDS = float(os.environ.get("REQUEST_TIMEOUT_SECONDS", "15"))
 DEFAULT_WIKIBASE_URL = "https://www.wikidata.org/w/api.php"
+ANY_LANGUAGES = ["en", "es", "ru", "ar", "zh", "de", "fr"]
 
 DATABASE_URL = f"mariadb+pymysql://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8mb4"
 
@@ -384,7 +385,7 @@ class WikibaseLabel(Base):
         label = data.get(lang) or data.get("mul")
         if not label and fallback_lang:
             if fallback_lang == "any":
-                label = next((data[key] for key in sorted(data) if data[key]), None)
+                label = next((data[key] for key in ANY_LANGUAGES if key in data), None)
             else:
                 label = data.get(fallback_lang)
 
