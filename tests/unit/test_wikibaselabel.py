@@ -35,9 +35,11 @@ def test_get_lang_val_falls_back_to_any_available_language():
     labels = {
         "de": {"value": "Etikett"},
         "fr": {"value": "Etiquette"},
+        "ru": {"value": "этикетка"},
+        "en": {"value": "etiqueta"},
     }
 
-    assert WikibaseLabel.get_lang_val(labels, lang="en", fallback_lang="any") == "Etikett"
+    assert WikibaseLabel.get_lang_val(labels, lang="en", fallback_lang="any") == "etiqueta"
 
 
 def test_get_all_missing_labels_ids_collects_nested_ids():
