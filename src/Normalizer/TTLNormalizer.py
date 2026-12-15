@@ -61,7 +61,7 @@ class TTLNormalizer:
         entity_id: str,
         ttl_text: str,
         lang: str = "en",
-        fallback_lang: str = "en",
+        fallback_lang: str = None,
         label_factory: Optional[LazyLabelFactory] = None,
         debug: bool = False,
     ):

@@ -28,7 +28,7 @@ class JSONNormalizer:
         entity_id: str,
         entity_json: Dict[str, Any],
         lang: str = "en",
-        fallback_lang: str = "en",
+        fallback_lang: str = None,
         label_factory: Optional[LazyLabelFactory] = None,
         debug: bool = False,
     ):

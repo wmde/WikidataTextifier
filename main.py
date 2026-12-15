@@ -91,7 +91,7 @@ async def get_textified_wd(
     references: bool = False,
     all_ranks: bool = False,
     qualifiers: bool = True,
-    fallback_lang: str = "en",
+    fallback_lang: str = None,
     action_api_url: str = "https://www.wikidata.org/w/api.php",
 ):
     """Retrieve entities as structured JSON, natural text, or triplet lines.
